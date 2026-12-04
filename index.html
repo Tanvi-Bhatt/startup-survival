@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup Survival</title>
+  <meta name="description" content="A swipe card game: keep your Helsinki startup alive for 24 months.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="screen active" aria-labelledby="title">
+      <div class="start-inner">
+        <div class="logo" aria-hidden="true">🚀</div>
+        <h1 id="title">Startup Survival</h1>
+        <p class="tagline">Keep your Helsinki startup alive for <strong>24 months</strong>.</p>
+
+        <ul class="how">
+          <li><span class="ic">👈 👉</span><span>Every month, swipe the card left or right to decide.</span></li>
+          <li><span class="ic">⚖️</span><span>Keep <b>Cash</b>, <b>Team</b>, <b>Customers</b> and <b>Investors</b> balanced.</span></li>
+          <li><span class="ic">💥</span><span>If any meter hits <b>0</b> – or <b>100</b> – your company collapses.</span></li>
+        </ul>
+
+        <div id="start-form">
+          <label for="startup-name">Name your startup</label>
+          <input id="startup-name" type="text" maxlength="24" placeholder="e.g. Sauna Labs Oy" autocomplete="off">
+          <button type="button" class="btn btn-primary" id="btn-start">Start the company</button>
+        </div>
+
+        <p class="best" id="best-start"></p>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Game">
+      <header class="topbar">
+        <div class="company" id="company-name">Untitled Oy</div>
+        <div class="month">
+          <span id="month-label">Month 1 / 24</span>
+          <div class="progress" role="progressbar" aria-label="Months survived" aria-valuemin="0" aria-valuemax="24" aria-valuenow="1">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="meters" id="meters"><!-- filled by ui.js --></div>
+
+      <div class="table">
+        <div class="card-stack">
+          <div class="card-shadow" aria-hidden="true"></div>
+          <article class="card" id="card" tabindex="-1" aria-live="polite">
+            <div class="choice-tag left"  id="tag-left"></div>
+            <div class="choice-tag right" id="tag-right"></div>
+            <div class="avatar" id="card-emoji">👩‍💻</div>
+            <div class="who" id="card-who">Aino</div>
+            <div class="role" id="card-role">Co-founder</div>
+            <p class="text" id="card-text">…</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="choices">
+        <button class="btn btn-choice" id="btn-left"><span class="arrow">←</span> <span id="label-left">Left</span></button>
+        <button class="btn btn-choice" id="btn-right"><span id="label-right">Right</span> <span class="arrow">→</span></button>
+      </div>
+
+      <p class="hint">Swipe the card, click a button or use the ← → keys · Salaries cost <b>−2 💰</b> every month</p>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="screen-end" class="screen" aria-labelledby="end-title">
+      <div class="end-inner">
+        <div class="end-emoji" id="end-emoji">💥</div>
+        <p class="end-kicker" id="end-kicker">Game over</p>
+        <h2 id="end-title">Bankrupt</h2>
+        <p class="end-text" id="end-text"></p>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-value" id="stat-months">0</div><div class="stat-label">months survived</div></div>
+          <div class="stat"><div class="stat-value" id="stat-best">0</div><div class="stat-label">best score</div></div>
+        </div>
+
+        <div class="style-box">
+          <div class="style-label">Your founder style</div>
+          <div class="style-title" id="style-title">The Balancer</div>
+          <div class="style-text" id="style-text"></div>
+        </div>
+
+        <div class="final-meters" id="final-meters"></div>
+
+        <div class="end-buttons">
+          <button class="btn btn-primary" id="btn-again">Play again</button>
+          <button class="btn btn-ghost" id="btn-menu">New startup</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </main>
+
+  <script src="src/cards.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>

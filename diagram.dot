@@ -1,0 +1,56 @@
+// Startup Survival – planning diagram (flowchart of screens, game loop and code parts)
+// Render: dot -Tpng -Gdpi=150 diagram.dot -o diagram.png
+digraph G {
+  graph [fontname="Helvetica", bgcolor="white", rankdir=TB, nodesep=0.5, ranksep=0.45, pad=0.4,
+         label=<<b>Startup Survival – game flow</b><br/><font point-size="12" color="#555555">Flowchart of the screens, the monthly decision loop and the end rules</font>>,
+         labelloc=t, fontsize=22];
+  node  [fontname="Helvetica", fontsize=12, style="filled,rounded", shape=box, color="#1d2340", penwidth=1.3, margin="0.18,0.1"];
+  edge  [fontname="Helvetica", fontsize=11, color="#1d2340", penwidth=1.2];
+
+  open   [label="Player opens index.html", shape=oval, fillcolor="#e0e7ff"];
+  start  [label=<<b>START SCREEN</b><br/>How to play · name the startup<br/>best score shown>, fillcolor="#c7f9e5"];
+  init   [label=<<b>New game</b><br/>4 meters = 50 · Month 1 / 24>, fillcolor="#f1f5f9"];
+  draw   [label=<<b>Draw a card</b><br/>not seen yet · flag needed? · min. month?<br/>follow-up cards more likely>, fillcolor="#f1f5f9"];
+  show   [label=<<b>GAME SCREEN</b><br/>card: character + situation<br/>meters: 💰 Cash · 👥 Team · ❤️ Customers · 📈 Investors>, fillcolor="#c7f9e5"];
+  decide [label=<<b>Player decides</b><br/>swipe card · click button · ← / → key<br/><font color="#555555">(dots preview which meters will change)</font>>, fillcolor="#fff7d6"];
+  apply  [label=<<b>Apply the choice</b><br/>add effects · set story flag<br/>monthly burn: −2 Cash>, fillcolor="#f1f5f9"];
+
+  sold   [label="Sold the\ncompany?", shape=diamond, style="filled", fillcolor="#ffe4e6", margin="0.05"];
+  limit  [label="Any meter\n0 or 100?", shape=diamond, style="filled", fillcolor="#ffe4e6", margin="0.05"];
+  m24    [label="Month 24\ncompleted?", shape=diamond, style="filled", fillcolor="#ffe4e6", margin="0.05"];
+  next   [label="Month + 1", fillcolor="#f1f5f9"];
+
+  acq    [label=<<b>Acquired</b> ending>, fillcolor="#e0e7ff"];
+  lose   [label=<<b>Game over</b><br/>1 of 8 endings<br/><font point-size="10">e.g. Cash 0 = Bankrupt · Investors 100 = Replaced as CEO</font>>, fillcolor="#fecdd3"];
+  win    [label=<<b>Series A secured!</b><br/>win ending>, fillcolor="#bbf7d0"];
+
+  endscr [label=<<b>END SCREEN</b><br/>ending story · months survived<br/>founder style · final meters<br/>save best score (localStorage)>, fillcolor="#c7f9e5"];
+  again  [label="Play again?", shape=diamond, style="filled", fillcolor="#fff7d6", margin="0.05"];
+
+  open -> start;
+  start -> init [label="  Start"];
+  init -> draw -> show -> decide -> apply -> sold;
+  sold -> acq   [label=" yes"];
+  sold -> limit [label=" no"];
+  limit -> lose [label=" yes"];
+  limit -> m24  [label=" no"];
+  m24 -> win    [label=" yes"];
+  m24 -> next   [label=" no"];
+  next -> draw  [constraint=false, color="#0f766e", fontcolor="#0f766e", label="  next month", style=bold];
+  {acq lose win} -> endscr;
+  endscr -> again;
+  again -> init  [label=" Play again", constraint=false, color="#0f766e", fontcolor="#0f766e"];
+  again -> start [label=" New startup", constraint=false, color="#6b7280", fontcolor="#6b7280", style=dashed];
+
+  { rank=same; acq; lose; win; next; }
+
+  subgraph cluster_code {
+    label=<<b>Code parts</b>>; fontsize=13; style="rounded,dashed"; color="#9aa6c7";
+    node [fillcolor="#f8fafc", fontsize=11];
+    cards  [label="cards.js\n42 decision cards (data)"];
+    engine [label="engine.js\nrules, meters, endings"];
+    ui     [label="ui.js + style.css\nscreens, swipe, animations"];
+    cards -> engine -> ui [style=dashed, arrowsize=0.7];
+  }
+  open -> cards [style=invis];
+}
