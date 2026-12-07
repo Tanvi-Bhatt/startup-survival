@@ -81,6 +81,11 @@ Open `src/cards.js`, copy one card block and change the text and numbers:
 Then run `node tests/engine.test.js` to check that the card is valid.
 
 ---
+## 🐞 Problems found and fixed
+
+- **Start button didn't work in a preview window.** When I tested the game in a preview, pressing *Start the company* did nothing. The browser console showed that the start screen used an HTML `<form>`, and sandboxed previews block form submissions. I changed it to a normal button with a click handler (pressing Enter in the name field also works) and tested it again in the preview and in a normal browser.
+- **The game was too easy.** The balance simulation showed that a player choosing randomly still won 32 % of games. I made the card effects 1.5× stronger and added a monthly salary cost (−2 Cash). Now random play wins about 6 % and careful play about 93 %.
+- **Start screen layout.** The bold words in the how-to-play list were spaced out wrongly, so I fixed the layout.
 
 ## 🛠️ Built with
 
