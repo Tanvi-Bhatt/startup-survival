@@ -40,6 +40,7 @@ Created from PRD.md and diagram.png at the start of the build. Ticked when done 
 - [x] Browser test: start, button, key, swipe, short drag snaps back, play to the end, best score after reload, no console errors
 - [x] Phone-size test (390 px wide): no sideways scrolling, touch swipe works
 - [x] Fixed: how-to-play text on the start screen was spaced out wrongly
+- [x] Fixed: the Start button did nothing when the game was opened in a preview window. It was built as an HTML form, and sandboxed previews block form submissions. Changed it to a normal button (Enter in the name field also starts the game) and tested again in both the preview and a normal browser.
 
 ## Future ideas (out of scope)
 - [ ] Finnish language version
